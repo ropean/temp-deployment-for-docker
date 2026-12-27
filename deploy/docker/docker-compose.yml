@@ -13,7 +13,7 @@ services:
     # No env files in this test: the settings stand here. No port is published either.
     environment:
       INSTANCE_NAME: temp-deployment-for-docker${NAME_SUFFIX:-}
-      LOG_LEVEL: info
+      LOG_LEVEL: loud
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
