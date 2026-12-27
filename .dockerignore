@@ -1,0 +1,31 @@
+# Keep the build context small and secret-free.
+# The image is built from the repo root (context: .) with deploy/docker/Dockerfile.
+.git
+.github
+.githooks
+.claude
+.vscode
+.idea
+docs
+**/*.md
+!README.md
+
+# Unlike .gitignore, patterns match from the root only, hence the **/ prefix.
+**/.env
+**/.env.*
+**/*.env
+**/.dev.vars*
+**/*.pem
+**/*.key
+
+**/node_modules
+vendor
+target
+**/dist
+build
+**/coverage
+data
+tmp
+**/*.log
+
+deploy/docker/docker-compose*.yml

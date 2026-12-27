@@ -1,0 +1,36 @@
+name: temp-deployment-for-docker${NAME_SUFFIX:-}
+
+services:
+  app:
+    image: ${APP_IMAGE:-temp-deployment-for-docker:local}
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: temp-deployment-for-docker${NAME_SUFFIX:-}
+    restart: unless-stopped
+    labels:
+      project-hub.check-config: check-config
+    # No env files in this test: the settings stand here. No port is published either.
+    environment:
+      INSTANCE_NAME: temp-deployment-for-docker${NAME_SUFFIX:-}
+      LOG_LEVEL: info
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    volumes:
+      - data:/data
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    pids_limit: 100
+    logging:
+      options: { max-size: '1m', max-file: '2' }
+    networks: [app]
+
+volumes:
+  data: { name: 'temp-deployment-for-docker${NAME_SUFFIX:-}-data' }
+
+networks:
+  app: { name: 'temp-deployment-for-docker${NAME_SUFFIX:-}-net' }
