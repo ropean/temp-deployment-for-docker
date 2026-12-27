@@ -16,7 +16,8 @@ if (!process.env.INSTANCE_NAME) fail('INSTANCE_NAME is required');
 
 const command = process.argv[2];
 if (command === 'check-config') {
-  console.log('Settings are valid');
+  const n = fs.existsSync('/data/starts') ? fs.readFileSync('/data/starts', 'utf8') : '0';
+  console.log(`Settings are valid; starts so far: ${n}`);
   process.exit(0);
 }
 if (command === 'healthcheck') {
